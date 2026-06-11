@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>KCON LA 2026 × 포켓트윈 — 협업 기획(안)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"/>
+<style>
+  /* === KCON MOOD · "FESTIVAL · DISCOVERY" === */
+  /* Light & airy spectrum (2~4) emphasis + bright accents */
+  :root{
+    --bg:#0E1B3F;
+    --bg-2:#1A2C66;
+    --bg-3:#2A3F8C;
+    --panel:#1F3478;
+    --panel-2:#2A3F8C;
+    --line:#3D55A8;
+    --line-soft:#2A3F8C;
+    --text:#F5F7FF;
+    --text-dim:#D4DCF8;
+    --text-mute:#A9B9F0;
+    --primary:#5474E1;
+    --primary-bright:#A9B9F0;
+    --primary-glow:#BFCBF4;
+    --accent-pop:#7F97E9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif;line-height:1.7;font-feature-settings:"tnum"}
+  img{max-width:100%;display:block}
+  .layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#0A1432 0%,#0E1B3F 100%);border-right:1px solid var(--line);padding:28px 20px}
+  aside .doc-title{font-size:14px;color:var(--text);font-weight:600;line-height:1.45;margin:8px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  aside nav ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+  aside nav li{counter-increment:toc;margin:0}
+  aside nav a{display:block;padding:7px 8px;border-radius:5px;color:var(--text-dim);font-size:12px;line-height:1.35;transition:all .15s;text-decoration:none}
+  aside nav a::before{content:counter(toc,decimal-leading-zero);color:var(--primary-bright);font-weight:700;margin-right:7px;font-size:10px;letter-spacing:.05em}
+  aside nav a:hover{background:rgba(169,185,240,.10);color:#fff}
+  aside nav a.active{background:rgba(169,185,240,.18);color:#fff;border-left:2px solid var(--primary-glow);padding-left:6px}
+  main{padding:0}
+  section{padding:64px 72px;border-bottom:1px solid var(--line);max-width:1020px;margin:0 auto}
+  section:last-child{border-bottom:none}
+  .sec-num{font-size:11px;letter-spacing:.24em;color:var(--primary-glow);font-weight:700;margin-bottom:14px}
+  h1{font-size:42px;line-height:1.2;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+  h2{font-size:28px;line-height:1.3;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+  h3{font-size:16px;line-height:1.4;margin:0 0 10px;font-weight:700;color:var(--text)}
+  h4{font-size:13px;line-height:1.4;margin:0 0 8px;font-weight:700;color:var(--primary-glow);letter-spacing:.02em}
+  p{margin:0 0 14px;color:var(--text-dim);font-size:14.5px}
+  .lead{font-size:16.5px;color:var(--text);line-height:1.7}
+  .small{font-size:12px;color:var(--text-mute);letter-spacing:.04em;line-height:1.6}
+  .highlight{color:var(--primary-glow);font-weight:700}
+  .white{color:#fff;font-weight:700}
+  .accent-line{display:inline-block;width:48px;height:3px;background:linear-gradient(90deg,var(--primary-bright),var(--primary-glow));margin-bottom:18px;border-radius:2px}
+  .nb{white-space:nowrap}
+  /* Festival cover with airy glow */
+  .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 25% 30%,rgba(191,203,244,.35),transparent 55%),radial-gradient(ellipse at 75% 70%,rgba(127,151,233,.30),transparent 55%),linear-gradient(135deg,#0E1B3F 0%,#1A2C66 50%,#2A3F8C 100%);padding:80px 72px;position:relative;overflow:hidden}
+  .cover-top{display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;color:var(--text-mute);letter-spacing:.12em;position:relative;z-index:2}
+  .cover-mid{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:840px;position:relative;z-index:2}
+  .cover h1{font-size:56px;line-height:1.1;margin:24px 0 22px;font-weight:900}
+  .cover .sub{font-size:18px;color:#fff;line-height:1.55;max-width:700px;opacity:.94}
+  .cover .stamp{display:inline-block;border:1px solid var(--primary-glow);color:var(--primary-glow);padding:6px 14px;border-radius:99px;font-size:11px;letter-spacing:.22em;font-weight:700;background:rgba(191,203,244,.10)}
+  .cover-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--text-mute);letter-spacing:.08em;border-top:1px solid var(--line);padding-top:18px;position:relative;z-index:2}
+  /* Grid */
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .grid-2-3{display:grid;grid-template-columns:1.2fr 2fr;gap:24px;align-items:start}
+  /* Festival card - airy with glow */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px 24px;position:relative;transition:transform .2s}
+  .card.bright-top{border-top:3px solid var(--primary-bright)}
+  .card h3{margin-bottom:8px;font-size:15px;color:#fff}
+  .card p{font-size:13.5px;margin:0;color:var(--text-dim)}
+  .card .num{font-size:11px;letter-spacing:.16em;color:var(--primary-glow);font-weight:700;margin-bottom:10px}
+  .stat{background:linear-gradient(135deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);border-radius:10px;padding:20px;text-align:center}
+  .stat .val{font-size:30px;font-weight:800;color:var(--primary-glow);letter-spacing:-.02em;line-height:1.1}
+  .stat .lbl{font-size:11.5px;color:var(--text-dim);margin-top:6px;letter-spacing:.04em;line-height:1.45}
+  /* Festival key - light glow */
+  .key{background:linear-gradient(135deg,#2A3F8C 0%,#3D55A8 100%);border:1px solid var(--primary-bright);border-radius:14px;padding:28px 32px;margin:8px 0 4px;box-shadow:0 0 40px rgba(127,151,233,.20),0 8px 24px rgba(10,20,50,.4)}
+  .key .label{font-size:11px;color:var(--primary-glow);letter-spacing:.22em;font-weight:700;margin-bottom:10px}
+  .key .msg{font-size:19px;line-height:1.55;color:#fff;font-weight:700}
+  .quote{border-left:3px solid var(--primary-bright);padding:12px 0 12px 22px;margin:14px 0;color:#fff;font-size:15px;line-height:1.65}
+  .note{background:rgba(127,151,233,.10);border:1px dashed var(--primary-bright);border-radius:8px;padding:14px 18px;color:var(--text);font-size:13.5px;line-height:1.6;margin:14px 0}
+  .note b{color:var(--primary-glow)}
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line-soft);position:relative;color:var(--text);font-size:14px;line-height:1.55}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"";position:absolute;left:0;top:18px;width:10px;height:1px;background:var(--primary-bright)}
+  ul.clean li b{color:#fff}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:11px;color:var(--primary-glow);border:1px solid var(--primary-bright);padding:3px 10px;border-radius:99px;letter-spacing:.04em;background:rgba(127,151,233,.08)}
+  .hero-img{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 8px 32px rgba(10,20,50,.6)}
+  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .value{background:linear-gradient(135deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-bottom:16px;position:relative;overflow:hidden}
+  .value::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:linear-gradient(180deg,var(--primary-glow),var(--primary))}
+  .value .label{font-size:10px;letter-spacing:.22em;color:var(--primary-glow);font-weight:800;margin-bottom:8px}
+  .value h3{color:#fff;font-size:20px;margin-bottom:8px;line-height:1.3}
+  .value .insight{font-size:14px;color:var(--primary-glow);font-weight:600;margin-bottom:12px;line-height:1.6;font-style:italic}
+  .value p{font-size:13.5px;color:var(--text-dim);line-height:1.7;margin:0 0 10px}
+  .value .delivery{background:rgba(14,27,63,.5);border-radius:8px;padding:14px 16px;margin-top:12px;border-left:2px solid var(--primary-bright)}
+  .value .delivery h5{font-size:11px;color:var(--primary-glow);letter-spacing:.16em;margin:0 0 6px;font-weight:800}
+  .value .delivery ul{margin:0;padding:0;list-style:none}
+  .value .delivery li{padding:3px 0 3px 14px;font-size:12.5px;color:var(--text);position:relative}
+  .value .delivery li::before{content:"·";position:absolute;left:0;color:var(--primary-glow);font-weight:700}
+  .persona{display:grid;grid-template-columns:50px 1fr;gap:14px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;align-items:start}
+  .persona .n{font-size:16px;font-weight:800;color:var(--primary-glow);background:#0E1B3F;border:1px solid var(--primary-bright);width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-feature-settings:"tnum"}
+  .persona .c h4{color:#fff;font-size:14.5px;margin-bottom:4px}
+  .persona .c p{font-size:13px;color:var(--text-dim);margin:0;line-height:1.6}
+  .table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .table th{background:var(--panel-2);color:var(--primary-glow);font-size:11px;letter-spacing:.10em;text-align:left;padding:14px 16px;font-weight:700;border-bottom:1px solid var(--line)}
+  .table td{padding:13px 16px;font-size:13px;color:var(--text-dim);border-bottom:1px solid var(--line-soft)}
+  .table tr:last-child td{border-bottom:none}
+  .table td.lead-col{color:var(--text);font-weight:600}
+  .table td.accent{color:var(--primary-glow);font-weight:700}
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr}
+    aside{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    section{padding:48px 24px}
+    .cover{padding:48px 24px}
+    .cover h1{font-size:32px}
+    h1{font-size:26px}h2{font-size:22px}
+    .grid-2,.grid-3,.grid-4,.grid-2-3{grid-template-columns:1fr}
+    .table{display:block;overflow-x:auto}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="doc-title">KCON LA 2026 ×<br/>포켓트윈 기획(안)</div>
+    <nav>
+      <ol>
+        <li><a href="#s1" class="active">표지</a></li>
+        <li><a href="#s2">한 장 요약</a></li>
+        <li><a href="#s3">검토 배경</a></li>
+        <li><a href="#s4">KCON LA 2026 실체</a></li>
+        <li><a href="#s5">Discovery Festival 구조</a></li>
+        <li><a href="#s6">누가 모이는가</a></li>
+        <li><a href="#s7">왜 KCON인가 — launchpad</a></li>
+        <li><a href="#s8">KCON이 주는 3가지 의미</a></li>
+        <li><a href="#s9">3가지 가치의 구현</a></li>
+        <li><a href="#s10">Walk in SOUL CITY 컨셉</a></li>
+        <li><a href="#s11">핵심 콘텐츠 4가지</a></li>
+        <li><a href="#s12">MAMA로의 연결</a></li>
+        <li><a href="#s13">결론</a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="s1" class="cover">
+      <div class="cover-top">
+        <div>협업 기획(안)<br/>KCON LA 2026 × 포켓트윈</div>
+        <div style="text-align:right">2026.06<br/>v3.0</div>
+      </div>
+      <div class="cover-mid">
+        <span class="stamp">FESTIVAL · DISCOVERY</span>
+        <h1>KCON LA의<br/>K-Culture <span style="color:var(--primary-glow)">Discovery 입구</span>에<br/>포켓트윈을 올린다.</h1>
+        <div class="sub">
+          미국 시장 진입의 <span class="highlight">첫 모멘텀</span>.<br/>
+          <span style="color:var(--text-mute);font-size:15px">한국 라이프스타일 브랜드가 글로벌이 된 검증된 길을, 디지털 카테고리로 차용합니다.</span>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <div>2026년 8월 · LA Convention Center + Crypto.com Arena · 3일</div>
+        <div>13-Page Plan</div>
+      </div>
+    </section>
+
+    <section id="s2">
+      <div class="sec-num">02 · EXECUTIVE SUMMARY</div>
+      <h2>한 장 요약</h2>
+      <span class="accent-line"></span>
+
+      <div class="key">
+        <div class="label">CORE</div>
+        <div class="msg">
+          KCON은 K-pop 콘서트가 아니라 <span style="color:var(--primary-glow)">"북미 Z세대 여성이 한국 발 라이프스타일을 발견하는 자리"</span>입니다.<br/>
+          포켓트윈은 그 발견의 흐름에 <span style="color:var(--primary-glow)">"디지털 K-라이프스타일"</span>이라는 새 카테고리로 합류합니다.<br/>
+          단 한 번의 행사가 아니라, <span class="nb">미국 사용자가 매일 머물 공간을 시작하는 일</span>입니다.
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px">
+        <div class="card bright-top">
+          <div class="num">01 · ROLE</div>
+          <h3>북미 진입의 launchpad</h3>
+          <p>한국 라이프스타일 브랜드들이 글로벌로 자리잡은 검증된 자리. 동일한 호의적 페르소나가 모이는 정점.</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">02 · VALUE</div>
+          <h3>3가지 디지털 가치</h3>
+          <p>무대 위의 나 · 그 밤의 우리 · 마음의 거점. 기존 굿즈·SNS·공식 앱이 채우지 못한 영역.</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">03 · NEXT</div>
+          <h3>11월 MAMA로 증폭</h3>
+          <p>KCON에서 검증된 콘셉트·미션·룸 운영을 그대로 글로벌 4시장 동시 스케일에서 재실행.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:32px;font-size:16px;color:#fff">한 줄로 보는 KCON 협업</h3>
+      <div class="grid-4" style="margin-top:14px">
+        <div class="stat"><div class="val">8월</div><div class="lbl">2026 KCON LA<br/>3일 페스티벌</div></div>
+        <div class="stat"><div class="val">LA</div><div class="lbl">미국 진출<br/>최우선 도시</div></div>
+        <div class="stat"><div class="val">SOUL CITY</div><div class="lbl">4-Zone 디지털<br/>K-Culture 도시</div></div>
+        <div class="stat"><div class="val">PoC</div><div class="lbl">1년차<br/>실증 모멘텀</div></div>
+      </div>
+    </section>
+
+    <section id="s3">
+      <div class="sec-num">03 · BACKGROUND</div>
+      <h2>검토 배경 — 왜 지금 KCON인가</h2>
+      <span class="accent-line"></span>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:8px">3.1 시점적 배경</h3>
+      <p class="lead">
+        포켓트윈의 미국 시장 본격 진입은 진행 중에 있습니다.
+        진입 직후의 <span class="white">초기 critical window</span>에는, 단순한 광고 노출이 아니라
+        <span class="highlight">사용자에게 "이 서비스가 진짜다"라는 신호를 보내는 모멘텀</span>이 필요합니다.
+        KCON LA는 그 신호를 만들어내는 <span class="nb">단 하나의 K-Culture 메가 모멘텀</span>입니다.
+      </p>
+
+      <div class="quote" style="margin-top:18px">
+        북미 진입에서 가장 어려운 것은 광고 비용이 아니라 <span class="white">신뢰의 형성</span>입니다.
+        KCON은 그 신뢰를 한 번에 만들어주는 검증된 자리입니다.
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">3.2 핵심 명제</h3>
+      <ul class="clean">
+        <li><b>1순위.</b> 미국 시장 진입의 모멘텀 (인지 · 다운로드 · 활성화 · 초기 잔존 견인)</li>
+        <li><b>2순위.</b> 11월 MAMA 본 협업 전의 운영 워크플로우 사전 구축</li>
+        <li><b>3순위.</b> 4시장 동시 운영 검증 (KCON 시즌에 글로벌 운영 SOP 점검)</li>
+        <li><b>4순위.</b> "디지털 K-라이프스타일" 카테고리 시드 형성</li>
+      </ul>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">3.3 본 협업이 풀어야 할 질문</h3>
+      <div class="grid-2">
+        <div class="card bright-top">
+          <h3>Q1. 우리 사용자가 KCON 안에 있는가?</h3>
+          <p>KCON 참여자의 다수는 비-한국계 Z세대 여성. 포켓트윈의 코어 페르소나와 정확히 일치하는 인구. 새로 만들 페르소나가 아닌, 이미 모여 있는 페르소나.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>Q2. KCON 안에서 포켓트윈이 어떤 가치를 주는가?</h3>
+          <p>현장에 못 온 글로벌 팬에게 "내가 KCON 안에 있다"는 디지털 동반 경험. 포켓트윈이 가진 3가지 가치(무대 위의 나 · 그 밤의 우리 · 마음의 거점)의 첫 실증.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>Q3. 어떻게 KCON에 합류하는가?</h3>
+          <p>KCON 공식 IP(로고·키비주얼·4대 영역·공식 컬러)와 포켓트윈 디자이너의 자체 시즌 창작을 결합한 형태. 본질에 부합하는 디지털 동반자 포지셔닝.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>Q4. 어떻게 MAMA로 이어지는가?</h3>
+          <p>8월 KCON에서 검증한 콘셉트·메시지·운영 SOP를 11월 MAMA에서 4시장 동시 스케일로 재실행. KCON = MAMA의 사전 실증 PoC.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="s4">
+      <div class="sec-num">04 · WHAT IS KCON</div>
+      <h2>KCON LA 2026 — 행사의 실체</h2>
+      <span class="accent-line"></span>
+
+      <div class="grid-2-3">
+        <div class="hero-img" style="aspect-ratio:3/4">
+          <img src="2026 kcon poster.jpg" alt="KCON 2026 LA Official Poster"/>
+        </div>
+        <div>
+          <h3 style="font-size:18px;color:#fff;margin-bottom:14px">CJ ENM이 운영하는 세계 최대 <span class="nb">K-Culture Discovery Festival</span></h3>
+          <p>
+            2012년 LA에서 시작. 매년 LA · 도쿄 · 방콕 · 자카르타 · 사우디 등 세계 주요 도시에서 개최되는
+            <span class="white">"낮의 컨벤션 + 밤의 콘서트"</span>가 결합된 3일짜리 K-Culture 통합 페스티벌입니다.
+            시상식이 아니라 <span class="nb">북미 팬이 한국 문화 전반을 직접 만나는 디스커버리형 페스티벌</span>입니다.
+          </p>
+          <ul class="clean" style="margin-top:14px">
+            <li><b>정식 명칭.</b> KCON LA</li>
+            <li><b>주최.</b> CJ ENM (한국)</li>
+            <li><b>최초 개최.</b> 2012년 (LA) · 14년 역사</li>
+            <li><b>현장 규모.</b> 매년 <span class="nb">10만+ 명</span> 3일 누적 현장 참여</li>
+            <li><b>디지털 규모.</b> 글로벌 <span class="nb">수억 회 임프레션</span>·SNS·OTT 송출</li>
+            <li><b>아티스트 라인업.</b> K-pop 톱티어 아티스트 <span class="nb">20+ 팀</span>·M Countdown 무대 포함</li>
+            <li><b>2026 일정.</b> 8월 초 · LA Convention Center + Crypto.com Arena</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:20px">
+        <b>핵심 정정.</b> KCON은 시상식이 아닙니다. <span class="white">K-pop을 입구로, 한국 발 모든 라이프스타일 카테고리를 북미 팬에게 소개하는 디스커버리 페스티벌</span>입니다.
+        실제 KCON LA 참여 팬의 다수가 <span class="highlight">비-한국계 Z세대 여성</span>이며, 이들이 한국 브랜드를 처음 발견하는 자리입니다.
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:32px">4.1 KCON의 행사 가치 구조</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:16px">
+        <div style="padding:22px 24px;background:rgba(14,27,63,.6)">
+          <h4 style="color:#D4DCF8;font-size:13px">현장 (물리)</h4>
+          <ul style="margin:0;padding:0;list-style:none">
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text-dim);position:relative"><span style="position:absolute;left:0;color:#7589B8">·</span> 10만+ 명 / 3일 / LA 한정</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text-dim);position:relative"><span style="position:absolute;left:0;color:#7589B8">·</span> 티켓·굿즈·식음 매출</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text-dim);position:relative"><span style="position:absolute;left:0;color:#7589B8">·</span> 물리적 접근자만 도달</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text-dim);position:relative"><span style="position:absolute;left:0;color:#7589B8">·</span> 일회성 (1년에 1번 / 3일)</li>
+          </ul>
+        </div>
+        <div style="padding:22px 24px;background:var(--panel);border-left:1px solid var(--line)">
+          <h4 style="color:var(--primary-glow);font-size:13px">디지털 생태계</h4>
+          <ul style="margin:0;padding:0;list-style:none">
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text);position:relative"><span style="position:absolute;left:0;color:var(--primary-bright)">·</span> 수억 회 임프레션 / 시즌</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text);position:relative"><span style="position:absolute;left:0;color:var(--primary-bright)">·</span> 광고·스폰서십·디지털 권리 매출</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text);position:relative"><span style="position:absolute;left:0;color:var(--primary-bright)">·</span> 전 세계 글로벌 도달</li>
+            <li style="padding:6px 0 6px 14px;font-size:13.5px;color:var(--text);position:relative"><span style="position:absolute;left:0;color:var(--primary-bright)">·</span> 영구 자산화 (영상·UGC)</li>
+          </ul>
+        </div>
+      </div>
+
+      <p style="margin-top:18px">
+        KCON의 실질 가치는 <span class="white">현장 10만 명보다 그 현장이 송출되며 만드는 디지털 임프레션 수억</span>에서 나옵니다.
+        현장은 콘텐츠를 발생시키는 송출원이며, 진짜 시장은 글로벌 K-Culture 팬의 디지털 생태계 안에 있습니다.
+      </p>
+    </section>
+
+    <section id="s5">
+      <div class="sec-num">05 · STRUCTURE</div>
+      <h2>K-Culture Discovery Festival의 구조</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON은 단순한 "K-pop 콘서트"가 아닙니다.
+        K-pop을 입구로 하여 <span class="white">K-Culture 4대 영역 전체를 북미 팬에게 한 자리에 소개</span>하는 통합 발견 페스티벌입니다.
+        이 구조를 정확히 이해해야 우리의 포지셔닝도 명확해집니다.
+      </p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:24px">5.1 4대 영역 — K-pop · K-Beauty · K-Food · K-Story</h3>
+      <div class="grid-4" style="margin-top:14px">
+        <div class="card bright-top">
+          <div class="num">01</div>
+          <h3>K-pop</h3>
+          <p>아티스트 콘서트 · M Countdown 무대 · Meet & Greet · 팬 인터랙션 무대</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">02</div>
+          <h3>K-Beauty</h3>
+          <p>대표 한국 뷰티 브랜드 부스 · 메이크업 클래스 · 한정 샘플 드롭 · 트라이얼 스테이션</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">03</div>
+          <h3>K-Food</h3>
+          <p>한국 식음 체험 · 푸드 트럭 · 한식 컬쳐 부스 · 시그니처 음료</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">04</div>
+          <h3>K-Story</h3>
+          <p>한국 웹툰·드라마·콘텐츠 직접 체험 · 인기 모바일 웹툰 인 퍼슨 경험</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">5.2 운영 시간 구조 — 낮 / 밤</h3>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card bright-top">
+          <h3>낮 — Convention (LA Convention Center)</h3>
+          <p>K-Beauty · K-Food · K-Fashion · K-Story 브랜드 부스 100+ · 메이크업·댄스 클래스 · 팬 인터랙션 · 사인회 · 하이터치. <span class="white">발견(Discovery)이 일어나는 시간.</span></p>
+        </div>
+        <div class="card bright-top">
+          <h3>밤 — Concert (Crypto.com Arena)</h3>
+          <p>M Countdown 형식의 K-pop 톱티어 라인업 무대 · 콜라보 스테이지 · 글로벌 동시 디지털 송출. <span class="white">정점(Peak)이 만들어지는 시간.</span></p>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">5.3 5개 스테이지 — 다층적 무대 운영</h3>
+      <ul class="clean">
+        <li><b>Dance Stage.</b> K-pop 댄스 커버·배틀·체험 무대</li>
+        <li><b>Busking Stage.</b> 라이브 즉흥 무대 · 신예 아티스트 등장</li>
+        <li><b>X Stage.</b> 특별 콜라보 무대 · 깜짝 등장</li>
+        <li><b>Artist Stage.</b> 친밀한 거리의 업클로즈 퍼포먼스</li>
+        <li><b>Meet & Greet.</b> 팬과의 직접 만남 시간</li>
+      </ul>
+
+      <div class="quote" style="margin-top:18px">
+        이 구조의 핵심은 <span class="white">"K-pop은 입구일 뿐"</span>이라는 점입니다.
+        팬은 K-pop을 보러 와서 K-Beauty를 발견하고, K-Food를 맛보고, K-Story에 입문합니다.
+        <span class="highlight">한국 발 라이프스타일 전체가 한 자리에 한 흐름으로 노출되는 구조</span> — 그것이 KCON의 본질입니다.
+      </div>
+    </section>
+
+    <section id="s6">
+      <div class="sec-num">06 · WHO'S THERE</div>
+      <h2>누가 모이는가 — KCON 페르소나 deep dive</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON에 누가 모이는지를 들여다보는 것은 단순히 "K-pop 팬"으로 끝나지 않습니다.
+        실제 데이터는 <span class="white">우리가 추가 노력 없이 만나야 할 사용자가 그대로 그 자리에 있다</span>는 사실을 보여줍니다.
+      </p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:24px">6.1 기본 데모그래픽</h3>
+      <table class="table">
+        <thead>
+          <tr><th style="width:32%">차원</th><th>KCON 참여자 특성</th><th style="width:18%">포켓트윈 코어 정합</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lead-col">연령</td><td>10·20대 중심 (Z세대 압도적)</td><td class="accent">매우 높음</td></tr>
+          <tr><td class="lead-col">성별</td><td>여성 비중 다수</td><td class="accent">매우 높음 (코어 90% 여성)</td></tr>
+          <tr><td class="lead-col">인종 구성</td><td>비-한국계 비중 다수 — 글로벌 K-Culture 팬</td><td class="accent">미국 GTM 페르소나와 정합</td></tr>
+          <tr><td class="lead-col">지역</td><td>LA · 캘리포니아 · 미국 전역 + 글로벌</td><td class="accent">북미 진입 최우선 시장</td></tr>
+          <tr><td class="lead-col">관심사</td><td>K-pop · K-Beauty · K-Fashion · K-Drama</td><td class="accent">한국 발 라이프스타일 친화</td></tr>
+          <tr><td class="lead-col">행동 특성</td><td>SNS·콘텐츠 적극 소비 · UGC 활성 · 모바일 네이티브</td><td class="accent">디지털 친화 페르소나</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">6.2 K-pop 팬덤의 7가지 행동 양식과의 정합</h3>
+      <p>K-pop 팬덤은 "디지털에 익숙한 Z세대"라는 표면적 정의를 넘어, 매우 구체적인 7가지 행동 양식으로 작동합니다. 그 모두가 우리 서비스 구조와 정확히 맞물립니다.</p>
+
+      <div style="margin-top:18px">
+        <div class="persona"><div class="n">1</div><div class="c"><h4>"최애" 단일 집중 (Bias / Oshi)</h4><p>팬덤의 단위는 그룹이 아니라 한 명의 최애. 그 한 명을 추적하고 표현하고 싶어한다.</p></div></div>
+        <div class="persona"><div class="n">2</div><div class="c"><h4>2차 창작이 일상</h4><p>매일 무언가를 만드는 창작자. 받기만 하는 것이 아니라 늘 다시 만들어 공유한다.</p></div></div>
+        <div class="persona"><div class="n">3</div><div class="c"><h4>컬렉션 본능</h4><p>본능적으로 모은다. "갖고 싶다 → 모으고 싶다 → 컴플리트하고 싶다" 사이클이 결제 동기.</p></div></div>
+        <div class="persona"><div class="n">4</div><div class="c"><h4>실시간 동시 시청 문화</h4><p>"지금 다 같이 보는 중"의 동시성이 정서의 핵심. 컴백쇼·시상식 모두 실시간 채팅과 함께.</p></div></div>
+        <div class="persona"><div class="n">5</div><div class="c"><h4>"덕질"이라는 일일 루틴</h4><p>덕질은 이벤트가 아니라 일과. 매일 일정 시간을 쓴다.</p></div></div>
+        <div class="persona"><div class="n">6</div><div class="c"><h4>해시태그 자율 그룹핑</h4><p>플랫폼이 그룹핑해주지 않아도 팬덤은 알아서 모인다.</p></div></div>
+        <div class="persona"><div class="n">7</div><div class="c"><h4>"세계관" 소비</h4><p>곡이 아니라 세계관을 산다. 컴백마다 미학·서사가 바뀌고, 팬은 그 세계관을 살아낸다.</p></div></div>
+      </div>
+
+      <div class="key" style="margin-top:24px">
+        <div class="label">PERSONA SYNTHESIS</div>
+        <div class="msg">
+          KCON 참여자 = 포켓트윈이 정확히 노려야 할 미국 사용자 풀.<br/>
+          별도 사용자 획득 캠페인 대신 <span style="color:var(--primary-glow)">"이미 모여있는 자리에 우리 공간을 가져다 두는 것"</span>이 가장 효율적입니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="s7">
+      <div class="sec-num">07 · WHY KCON</div>
+      <h2>왜 KCON인가 — 검증된 북미 진입 launchpad</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        지금까지 한국에서 시작한 라이프스타일 브랜드들이 북미 시장에 본격 진입한 길을 들여다보면 <span class="white">놀라울 정도로 일관된 패턴</span>이 보입니다.
+        K-Beauty가 글로벌 카테고리로 자리잡은 길, K-Food가 미국 슈퍼마켓에 들어간 길, K-웹툰이 영어권에서 자리잡은 길 — 그 모든 결정적 모멘텀에 <span class="highlight">KCON이 있었습니다.</span>
+      </p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:24px">7.1 북미 진입의 어려움 — 신뢰의 문제</h3>
+      <div class="grid-2">
+        <div class="card bright-top">
+          <h3>광고 비용보다 신뢰의 비용</h3>
+          <p>한국 브랜드가 북미에 진입할 때 가장 어려운 것은 광고 비용이 아닙니다. <span class="white">"이 브랜드가 진짜인지에 대한 신뢰"</span>를 형성하는 비용입니다. 익명성을 깨고 신뢰를 만드는 데 가장 큰 자원이 듭니다.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>KCON이 신뢰를 만드는 방식</h3>
+          <p>KCON은 그 신뢰를 한 번에 만들어주는 검증된 자리입니다. <span class="nb">한국 발 + K-pop 후광 + 현장 체험</span>이 결합되어, 보지 못한 브랜드가 "가본 브랜드"가 됩니다.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">7.2 호의적 페르소나가 한 자리에 모이는 정점</h3>
+      <p>북미 K-pop 팬은 단순한 음악 팬이 아닙니다. 그들은 <span class="white">"한국적인 모든 것"</span>에 호의적이며, K-pop으로 입문해 K-Beauty · K-Food · K-Drama로 자연스럽게 영역을 확장합니다. KCON은 이 호의적 페르소나가 <span class="highlight">한 자리에 모이는 유일한 글로벌 모멘텀</span>이며, 그래서 모든 한국 브랜드의 launchpad가 됩니다.</p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">7.3 K-Beauty가 글로벌이 된 길</h3>
+      <p>한국 화장품·뷰티 브랜드가 KCON을 통과해 북미 정착에 성공한 과정은 분명한 공식을 보여줍니다.</p>
+      <ul class="clean">
+        <li><b>1단계.</b> KCON 부스에서 비-한국계 Z세대 여성과의 첫 접점 형성</li>
+        <li><b>2단계.</b> "현장에서 본 브랜드"라는 신뢰 시그널 확보</li>
+        <li><b>3단계.</b> SNS·UGC를 통한 자발적 확산 — 친구→친구 추천 사이클</li>
+        <li><b>4단계.</b> 북미 리테일·온라인 채널 진입 시 인지도 베이스 확보</li>
+        <li><b>5단계.</b> "K-Beauty"라는 글로벌 카테고리로 자리잡음</li>
+      </ul>
+
+      <div class="key" style="margin-top:22px">
+        <div class="label">THE PATTERN WE'VE OBSERVED</div>
+        <div class="msg">
+          K-Beauty 브랜드들이 <span style="color:var(--primary-glow)">"K-pop의 후광"</span>으로 글로벌 카테고리가 된 그 길을,<br/>
+          포켓트윈은 이제 <span style="color:var(--primary-glow)">"디지털 K-라이프스타일"</span>이라는 새 카테고리로 걸을 수 있습니다.
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">7.4 우리의 차원이 다른 점</h3>
+      <p>그러나 포켓트윈에는 다른 한국 브랜드들과 결정적으로 다른 점이 있습니다.</p>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card bright-top">
+          <h3>기존 K-브랜드의 한계</h3>
+          <p style="font-size:13px">제품 구매 후 관계가 끝난다. 매장·온라인 쇼핑이 접점의 전부. 다음 KCON까지 1년의 공백. "한국 제품"이라는 카테고리에 머문다.</p>
+        </div>
+        <div class="card bright-top" style="border-top-color:var(--primary-glow)">
+          <h3>포켓트윈의 차원</h3>
+          <p style="font-size:13px">매일 머무는 디지털 공간 자체. 친구와 함께 보내는 시간이 접점. 365일 작동하는 글로벌 팬덤 거점. "한국이 만든 가장 다정한 디지털 일상"이라는 새 카테고리.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">7.5 Pocket Avenue D2C 인프라의 launchpad</h3>
+      <p>
+        KCON LA는 단일 시즌 협업으로 끝나지 않습니다. 우리의 다음 단계 — <span class="white">Pocket Avenue (버추얼 아티스트 D2C 활동 플랫폼)</span>의 진입 launchpad이기도 합니다.
+        K-Beauty가 K-pop 후광으로 글로벌 카테고리가 된 것처럼, 우리는 KCON에서 검증된 운영 능력·팬덤 도달력·IP 협업 워크플로우를 <span class="highlight">Pocket Avenue 사무소 협상의 핵심 자산</span>으로 그대로 이전합니다.
+      </p>
+      <div class="key" style="margin-top:14px">
+        <div class="label">DOUBLE LAUNCHPAD</div>
+        <div class="msg">
+          KCON LA는 <span style="color:var(--primary-glow)">북미 시장 진입의 launchpad</span>이면서,<br/>
+          동시에 <span style="color:var(--primary-glow)">Pocket Avenue D2C 인프라의 진입 launchpad</span>입니다.<br/>
+          하나의 협업이 두 가지 방향의 출발점이 됩니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="s8">
+      <div class="sec-num">08 · THREE MEANINGS</div>
+      <h2>우리에게 KCON이 주는 3가지 의미</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON 협업은 단일 캠페인의 효과를 넘어 <span class="white">4가지 구조적 의미</span>를 동시에 가집니다.
+        이 4가지가 동시에 작동하기에 우리에게 결정적 모멘텀이 됩니다.
+      </p>
+
+      <div class="grid-3" style="margin-top:22px">
+        <div class="card bright-top">
+          <div class="num">MEANING 01</div>
+          <h3>북미 진입의 신호</h3>
+          <p>"한국에서 가장 사랑받는 디지털 라이프스타일이 미국에 왔다"는 시그널을 가장 호의적인 페르소나에게 직접 전달합니다.</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">MEANING 02</div>
+          <h3>3가지 가치의 첫 실증</h3>
+          <p>우리가 정의한 3가지 가치(무대 위의 나 · 그 밤의 우리 · 마음의 거점)가 실제로 작동하는지를 K-pop 팬덤 데모에 처음 검증합니다.</p>
+        </div>
+        <div class="card bright-top">
+          <div class="num">MEANING 03</div>
+          <h3>MAMA의 사전 PoC</h3>
+          <p>11월 MAMA에서 4시장 동시 글로벌 스케일로 재실행할 운영·콘텐츠·메시지를 8월 LA에서 단일 시장으로 사전 검증합니다.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:30px">8.1 그리고 — Pocket Avenue를 위한 운영 능력 레퍼런스</h3>
+      <p>
+        위 3가지 의미에 더해, KCON 협업은 <span class="white">Pocket Avenue 사업의 운영 능력 레퍼런스</span>를 동시에 축적합니다.
+        단발 행사가 아니라 장기 자산 투자라는 점이 여기서 결정됩니다.
+      </p>
+      <div class="grid-3" style="margin-top:14px">
+        <div class="card bright-top" style="border-top-color:var(--primary-glow)">
+          <div class="num">REFERENCE 01</div>
+          <h3>글로벌 K-콘텐츠 운영 능력</h3>
+          <p>톱티어 K-pop 페스티벌과 협업해 글로벌 시장에서 운영 실적을 보유. Pocket Avenue 사무소 협상의 가장 무거운 자산.</p>
+        </div>
+        <div class="card bright-top" style="border-top-color:var(--primary-glow)">
+          <div class="num">REFERENCE 02</div>
+          <h3>K-pop 팬덤 도달력 증명</h3>
+          <p>"K-pop 팬덤을 끌어올 수 있는 검증된 채널"이라는 신뢰 자산. Tier 1·Tier 2 협상 모두에 활용 가능.</p>
+        </div>
+        <div class="card bright-top" style="border-top-color:var(--primary-glow)">
+          <div class="num">REFERENCE 03</div>
+          <h3>IP 협업 워크플로우 자산</h3>
+          <p>복잡한 K-pop IP 협업 운영 SOP를 KCON에서 직접 검증. Pocket Avenue 협업 가챠·콘서트 운영의 베이스가 됨.</p>
+        </div>
+      </div>
+
+      <div class="key" style="margin-top:24px">
+        <div class="label">SYNTHESIS</div>
+        <div class="msg">
+          하나의 모멘텀이 <span style="color:var(--primary-glow)">인지(시장) + 검증(가치) + 사전 실증(운영) + 레퍼런스(Pocket Avenue 자산)</span>의 네 가치를<br/>
+          동시에 만들어내는 효율 — <span class="nb">단일 캠페인 비용으로 4중 효과</span>를 확보합니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="s9">
+      <div class="sec-num">09 · THE THREE VALUES</div>
+      <h2>3가지 가치의 KCON 구현</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON 안에서 포켓트윈이 만드는 가치는 단순한 콘텐츠가 아닙니다.
+        <span class="white">이미 정의된 세 가지 가치</span>를 K-Culture Discovery Festival의 컨텍스트로 옮기는 일입니다.
+        각 가치가 어떻게 KCON 안에서 구체적으로 작동하는지 들여다봅니다.
+      </p>
+
+      <div class="value" style="margin-top:24px">
+        <div class="label">VALUE 01 · YOU ARE ON STAGE</div>
+        <h3>"무대 위의 나" — SOUL CITY의 주인공이 되는 자리</h3>
+        <p class="insight">팬은 페스티벌의 관객이 아니라, 그 페스티벌의 한 장면 안에 자기 자리가 있기를 원한다.</p>
+        <p>KCON 현장에 못 온 글로벌 팬에게 가장 강력한 욕구는 "내가 그곳에 있다"는 경험입니다. 포켓트윈은 KCON의 4대 영역(K-pop · K-Beauty · K-Food · K-Story)을 <span class="white">SOUL CITY</span>라는 인앱 디지털 도시로 구현합니다. 트윈 아바타가 직접 그 도시를 누비며, 페스티벌의 한 장면 안에 들어가 있게 됩니다.</p>
+        <p>그 어떤 굿즈로도 가질 수 없었던 "그 자리에 있다"는 경험을, 우리는 단 하나의 앱 안에서 매일 제공할 수 있습니다.</p>
+        <div class="delivery">
+          <h5>HOW WE DELIVER · IN KCON CONTEXT</h5>
+          <ul>
+            <li>SOUL CITY 4-Zone 콜로리움 (K-pop · K-Beauty · K-Food · K-Story 각 존)</li>
+            <li>4개 영역 탐험 미션 + 시즌 한정 코디 보상</li>
+            <li>"SOUL CITY 입성 인증샷" 포토 자동 캡처 시스템</li>
+            <li>각 존별 시그니처 룸 테마 (메이크업 부스 · 푸드 코트 · 스테이지 백그라운드 등)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="value">
+        <div class="label">VALUE 02 · WITNESS TOGETHER</div>
+        <h3>"그 밤의 우리" — 같이 본 페스티벌이 자산이 된다</h3>
+        <p class="insight">팬은 그 콘서트를 본 것이 아니라, 그 순간 누구와 함께 있었는지를 기억한다.</p>
+        <p>KCON 콘서트 디지털 스트리밍 시점에 친구와 함께 모이는 룸 워치파티. 혼자 보는 것과 친구와 함께 보는 것의 경험 차이는 결정적입니다. 같은 순간을 함께 본 사실이 <span class="white">단체 셀카와 마이베스트 영상으로 자산화</span>됩니다.</p>
+        <p>"내가 그 콘서트를 보았다"가 아니라 "내 친구들과 그 콘서트의 밤을 함께 살았다"는 기억이 형성됩니다.</p>
+        <div class="delivery">
+          <h5>HOW WE DELIVER · IN KCON CONTEXT</h5>
+          <ul>
+            <li>페스티벌 워치파티 룸 (KCON 3일 한정 운영)</li>
+            <li>아티스트 등장 순간 · 환호 모멘트 자동 단체 셀카</li>
+            <li>"내 KCON의 밤" 마이베스트 영상 자동 생성 (다음 주 화요일)</li>
+            <li>각 콘서트 나이트별 한정 응원 스탬프 무료 배포</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="value">
+        <div class="label">VALUE 03 · TRIBE BY COLOR</div>
+        <h3>"마음의 거점" — 같은 미감의 사람들이 모이는 공동체</h3>
+        <p class="insight">팬덤의 정체성은 한 아티스트의 소유물이 아니라, 그 음악이 자아낸 정서를 공유하는 사람들의 것이다.</p>
+        <p>K-pop 글로벌 팬덤에는 거점 플랫폼이 없습니다. 트위터는 흩어져 있고, 디스코드는 폐쇄적입니다. 큐트 · 러블리 · 시크 · 다크 · 럭셔리 · 미니멀 — 사용자가 자기 미감으로 자율적으로 모이는 컬러 기반 룸이 같은 정서의 사람들이 만나는 <span class="white">첫 거점</span>이 됩니다.</p>
+        <p>최애 이름은 사용자가 자유롭게 룸명·해시태그에 적습니다. 플랫폼은 도구만 제공하고, 팬덤은 자율적으로 형성됩니다.</p>
+        <div class="delivery">
+          <h5>HOW WE DELIVER · IN KCON CONTEXT</h5>
+          <ul>
+            <li>컬러 기반 자율 룸 (Pink · Blue · Purple · Gold · Silver · Rainbow Stage)</li>
+            <li>코코롱 노트 #WalkInSoulCity #KCON2026 등 자율 해시태그</li>
+            <li>해시태그·룸명으로 같은 마음의 팬 자율 발견</li>
+            <li>시즌 후에도 같은 공동체 룸이 365일 작동 (지속 자산화)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="s10">
+      <div class="sec-num">10 · THE CONCEPT</div>
+      <h2>"Walk in SOUL CITY" 컨셉 정의</h2>
+      <span class="accent-line"></span>
+
+      <div class="key">
+        <div class="label">CONCEPT</div>
+        <div class="msg">
+          내 트윈 아바타와 함께 KCON의 4개 영역을 누비는 디지털 페스티벌.<br/>
+          현장에 못 온 글로벌 팬에게 <span style="color:var(--primary-glow)">"내가 SOUL CITY 안에 있다"</span>는 경험을 일상으로 제공합니다.
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">10.1 컨셉 한 줄 정의</h3>
+      <p class="lead">
+        <span class="white">"Walk in SOUL CITY"</span> — 내 트윈 아바타가 LA의 디지털 K-Culture 거리를 걷는다.
+      </p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">10.2 SOUL CITY 디지털 도시의 4개 구역</h3>
+      <p>KCON의 4대 영역을 인앱 디지털 도시의 4개 구역으로 매핑. 각 구역은 고유의 무드와 미션을 가집니다.</p>
+
+      <table class="table">
+        <thead>
+          <tr><th style="width:18%">구역</th><th>분위기·콜로리움 컨셉</th><th>미션 컨셉</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lead-col">K-pop Stage</td><td>네온·콘서트장 무드 · 무대 백그라운드 · 응원봉 라이트</td><td>"내가 무대 위에 선다" 셀피 미션</td></tr>
+          <tr><td class="lead-col">K-Beauty Zone</td><td>파스텔·코지 메이크업 부스 · 거울·드레서 디테일</td><td>"내 코디 트라이얼" 룩 컬렉션 미션</td></tr>
+          <tr><td class="lead-col">K-Food Court</td><td>야시장·푸드 트럭 · 따뜻한 조명 · 한식 일러스트</td><td>"오늘의 식탁" 미션 (한정 음식 아이템)</td></tr>
+          <tr><td class="lead-col">K-Story Lounge</td><td>웹툰 일러스트 무드 · 코지 라운지 · 책장·소파</td><td>"내 인생 한 컷" 스토리 카드 미션</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">10.3 컨셉의 기억점</h3>
+      <ul class="clean">
+        <li><b>SOUL CITY 입구 게이트.</b> 모든 사용자가 처음 만나는 진입 콜로리움 — 페스티벌 분위기의 첫 인상</li>
+        <li><b>4개 구역의 자유 탐험.</b> 정해진 동선이 아니라 사용자가 선택하는 산책 경험</li>
+        <li><b>구역 간 자연스러운 이동.</b> 한 구역에서 다른 구역으로 친구와 함께 이동 가능</li>
+        <li><b>밤의 콘서트 광장.</b> 디지털 콘서트 시청 거점 + 한정 무대 콜로리움</li>
+      </ul>
+
+      <div class="note" style="margin-top:18px">
+        <b>구현 원칙.</b> 모든 코디·룸·아이템은 <span class="white">"KCON의 분위기를 환기하는 포켓트윈 시즌 콘텐츠"</span>로 디자인됩니다. KCON 공식 자산(로고·키비주얼·4대 영역·공식 컬러)과 포켓트윈 디자이너의 시즌 창작이 결합된 형태입니다.
+      </div>
+    </section>
+
+    <section id="s11">
+      <div class="sec-num">11 · CORE CONTENT</div>
+      <h2>핵심 콘텐츠 4가지</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        "Walk in SOUL CITY" 컨셉은 4가지 핵심 콘텐츠로 구체화됩니다.
+        각 콘텐츠는 3가지 가치 중 하나 이상과 직접 연결되며, <span class="white">서로 보강하는 구조</span>로 작동합니다.
+      </p>
+
+      <div class="grid-2" style="margin-top:24px">
+        <div class="card bright-top">
+          <h3>① SOUL CITY 콜로리움 (4-Zone)</h3>
+          <p>K-pop / K-Beauty / K-Food / K-Story 4개 영역을 각각의 무드로 구현한 콜로리움. 사용자는 트윈 아바타로 자유롭게 탐험. 각 존마다 시그니처 인테리어·아이템·디테일.</p>
+          <div class="tags"><span class="tag">VALUE 01</span><span class="tag">Colorium</span><span class="tag">4 Zones</span></div>
+        </div>
+        <div class="card bright-top">
+          <h3>② KCON 미션 시스템</h3>
+          <p>각 존 방문 시 미션 발생. 완수 시 시즌 한정 코디·룸 아이템 획득. 자연스러운 탐험 동선과 결제 동기의 결합. 3일간 단계적 미션 디자인.</p>
+          <div class="tags"><span class="tag">VALUE 01</span><span class="tag">Mission</span><span class="tag">Collection</span></div>
+        </div>
+        <div class="card bright-top">
+          <h3>③ 페스티벌 룸 워치파티</h3>
+          <p>KCON 콘서트 디지털 스트리밍을 친구와 함께 보는 인앱 룸. 환호 모멘트 자동 단체 셀카 · 시상 시점 한정 응원 스탬프 배포.</p>
+          <div class="tags"><span class="tag">VALUE 02</span><span class="tag">Room</span><span class="tag">Watch Party</span></div>
+        </div>
+        <div class="card bright-top">
+          <h3>④ 컬러 공동체 + UGC 해시태그</h3>
+          <p>컬러 기반 자율 룸(Pink·Blue·Purple Stage 등) + 사용자 해시태그(#WalkInSoulCity 등). 같은 미감의 사람들이 자연스럽게 만나는 거점.</p>
+          <div class="tags"><span class="tag">VALUE 03</span><span class="tag">Color Tribe</span><span class="tag">UGC</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:32px">11.1 시즌 한정 콘텐츠 상세</h3>
+      <table class="table">
+        <thead>
+          <tr><th style="width:36%">콘텐츠</th><th style="width:26%">카테고리</th><th>활용 자산</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lead-col">SOUL CITY 4-Zone 콜로리움</td><td>인앱 공간 · 시즌 메인</td><td>KCON 4대 영역 · 공식 키비주얼·컬러</td></tr>
+          <tr><td class="lead-col">페스티벌 의상 가챠 시리즈</td><td>코디 아이템</td><td>K-Culture 페스티벌 분위기 자체 창작</td></tr>
+          <tr><td class="lead-col">한정 룸 데코 아이템</td><td>인테리어</td><td>각 존별 시그니처 데코 (메이크업 거울·푸드 코트 등)</td></tr>
+          <tr><td class="lead-col">KCON 공식 포토 프레임</td><td>포토</td><td>공식 로고·키비주얼 활용 포토 프레임</td></tr>
+          <tr><td class="lead-col">콘서트 응원 스탬프 세트</td><td>커뮤니케이션</td><td>박수·환호·축하 스탬프 (공식 로고 포함 가능)</td></tr>
+          <tr><td class="lead-col">"SOUL CITY 마스터" 트로피</td><td>마이베스트 보상</td><td>3일 모든 미션 완수자 한정</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="s12">
+      <div class="sec-num">12 · CONNECTION TO MAMA</div>
+      <h2>KCON 학습이 MAMA로 이어지는 방식</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON은 단독 캠페인이 아닌 <span class="white">2026년 하반기 전체 모먼트 체인의 첫 점화</span>입니다.
+        KCON에서 확보한 5가지 자산이 그대로 11월 MAMA의 출발점이 됩니다.
+      </p>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:24px">12.1 KCON에서 MAMA로 이전되는 5가지 자산</h3>
+      <ul class="clean">
+        <li><b>가치 작동 데이터.</b> 3가지 가치가 K-pop 팬덤에 실제로 작동하는지의 1차 실증 데이터</li>
+        <li><b>운영 SOP.</b> 룸 워치파티·일일 미션·자율 그룹핑의 검증된 운영 매뉴얼</li>
+        <li><b>콘텐츠 디자인 라이브러리.</b> 시즌 한정 코디·인테리어·트로피의 검증된 디자인 자산</li>
+        <li><b>서버·푸시 인프라 검증.</b> 글로벌 동시 운영의 1차 부하 검증 완료 데이터</li>
+        <li><b>"디지털 K-라이프스타일" 카테고리 시드.</b> 미국 시장에서의 첫 인지·잔존 베이스</li>
+      </ul>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:28px">12.2 8월 → 11월 3개월의 학습 사이클</h3>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="card bright-top">
+          <h3>8월 · KCON · 1차 실증</h3>
+          <p>단일 시장(미국 LA) · 3일 · 단일 행사 컨텍스트(K-Culture 페스티벌)에서 3가지 가치의 1차 검증.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>9월 · 학습 회고</h3>
+          <p>KCON 데이터 회고 · 가치별 작동 강도 분석 · 운영 SOP 보강 · MAMA 설계 반영.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>10월 · MAMA 사전 캠페인</h3>
+          <p>KCON에서 검증된 콘텐츠 디자인을 MAMA 컨텍스트로 변환 · 4시장 동시 사전 캠페인 시작.</p>
+        </div>
+        <div class="card bright-top">
+          <h3>11월 · MAMA · 글로벌 스케일업</h3>
+          <p>검증된 가설을 글로벌 4시장 동시 운영으로 재실행 · 학습 비용 최소화 · 임팩트 최대화.</p>
+        </div>
+      </div>
+
+      <div class="quote" style="margin-top:18px">
+        KCON은 MAMA의 "리허설"이 아닙니다.<br/>
+        <span class="white">독립적 가치를 가진 첫 정점</span>이면서, 동시에 <span class="highlight">MAMA의 검증된 운영 기반</span>이 됩니다.
+        두 모멘텀이 서로를 강화하는 구조가 핵심입니다.
+      </div>
+
+      <h3 style="font-size:17px;color:#fff;margin-top:32px">12.3 그리고 — Pocket Avenue로의 연결</h3>
+      <p>
+        그리고 KCON의 학습은 MAMA로만 흘러가지 않습니다.
+        그 다음 단계 — <span class="white">Pocket Avenue (버추얼 아티스트 D2C 활동 플랫폼)</span>의 진입 자산으로 그대로 이전됩니다.
+      </p>
+
+      <h4 style="font-size:13px;color:var(--primary-glow);margin-top:18px;letter-spacing:.04em">KCON에서 Pocket Avenue로 이전되는 4가지 자산</h4>
+      <ul class="clean">
+        <li><b>사무소 협상 자산.</b> "톱티어 K-pop 페스티벌과 협업한 운영 실적" — Pocket Avenue Premium Tier 사무소 협상에서 가장 무거운 자산</li>
+        <li><b>크리에이터 신뢰 자산.</b> "K-pop 팬덤에 도달한 검증된 플랫폼" — Pocket Avenue Independent Tier 개인 VTuber·크리에이터 합류의 신뢰 베이스</li>
+        <li><b>IP 협업 워크플로우.</b> KCON에서 검증된 콜라보 아이템·코디·룸 데코 운영 SOP가 Pocket Avenue 협업 가챠의 운영 베이스</li>
+        <li><b>글로벌 4시장 운영 노하우.</b> KCON에서 단일 시장 검증 → MAMA에서 4시장 동시 검증 → Pocket Avenue 글로벌 풀스케일 운영의 인프라 자산</li>
+      </ul>
+
+      <div class="key" style="margin-top:22px">
+        <div class="label">LONG-TERM ASSET INVESTMENT</div>
+        <div class="msg">
+          KCON LA는 <span style="color:var(--primary-glow)">단발 협업이 아니라 장기 자산 투자</span>입니다.<br/>
+          MAMA로 이어지고, 그 다음 Pocket Avenue로 이어지는 — <span class="nb">3단계 진화의 첫 출발점</span>입니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="s13">
+      <div class="sec-num">13 · CLOSING</div>
+      <h2>결론</h2>
+      <span class="accent-line"></span>
+
+      <p class="lead">
+        KCON은 우리에게 단순한 시즌 캠페인이 아닙니다.
+        <span class="white">한국 라이프스타일 브랜드가 글로벌이 된 검증된 길의 입구</span>이며,
+        <span class="white">우리 사용자가 이미 모여있는 자리</span>이며,
+        <span class="white">11월 MAMA를 위한 가설의 실증 무대</span>입니다.
+      </p>
+      <p class="lead">
+        3가지 가치(무대 위의 나 · 그 밤의 우리 · 마음의 거점)가 실제로 작동하는지를
+        8월의 LA에서 검증하고, 그 결과를 그대로 글로벌 스케일에서 재실행합니다.
+        실패 비용은 최소화, 성공 임팩트는 최대화하는 단계적 진입 구조입니다.
+      </p>
+      <p class="lead">
+        이 협업이 만드는 것은 단발 행사의 매출이 아닙니다.
+        <span class="highlight">미국 사용자가 매일 머물 디지털 공간의 첫 발자국</span>이며,
+        그 공간이 365일 자산으로 작동하는 시작점입니다.
+      </p>
+
+      <div class="key" style="margin-top:24px">
+        <div class="label">FINAL MESSAGE</div>
+        <div class="msg">
+          KCON LA는 <span style="color:var(--primary-glow)">미국 시장의 시작</span>이자,<br/>
+          11월 MAMA를 향한 <span style="color:var(--primary-glow)">가설의 첫 실증 무대</span>입니다.<br/>
+          단일 행사가 아니라, <span class="nb">디지털 K-라이프스타일 카테고리의 첫 발자국</span>입니다.
+        </div>
+      </div>
+
+      <p class="small" style="margin-top:36px;text-align:right">2026.06 · v3.0</p>
+    </section>
+  </main>
+</div>
+<script>
+  const links = document.querySelectorAll('aside nav a');
+  const sections = document.querySelectorAll('section[id]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id;
+        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+      }
+    });
+  },{rootMargin:'-40% 0px -55% 0px',threshold:0});
+  sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
